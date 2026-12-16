@@ -1,10 +1,10 @@
 # dist
 
-本目录存放 L1 GKD subscription 的订阅文件。
+本目录存放 L1的GKD订阅 的订阅文件。
 
 ## 文件
 
-- `gkd.json5` — 订阅主体（979 应用 / 8161 规则 / id 1111 / v1）
+- `gkd.json5` — 订阅主体（1108 应用 / 10281 规则 / id 1111 / v1）
 - `gkd.version.json5` — 版本文件，供 GKD 检查更新
 
 ## 导入链接
