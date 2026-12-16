@@ -20,6 +20,15 @@ https://raw.githubusercontent.com/gooooddayy/L1-GKD-subscription/main/dist/gkd.j
 
 > 当前：v1 · 979 个应用 · 8161 条规则 · 订阅标识 id `1111`
 
+## 如何更新
+
+订阅文件放在仓库 `dist/` 目录下。更新规则时分两步：
+
+1. **改版本号**：把 `dist/gkd.json5` 和 `dist/gkd.version.json5` 里的 `version` 字段都加 1（当前是 1，改成 2、3…）。**两处必须一致**，否则 GKD 检测不到更新。
+2. **覆盖上传**：把新的 `gkd.json5` 和 `gkd.version.json5` 上传到仓库 `dist/` 目录覆盖原文件，commit 到 main 分支。
+
+上传后 GKD 里下拉刷新即可检测更新。jsDelivr 链接有缓存延迟，若没同步可切到 GitHub raw 链接，或等几分钟。
+
 ## 使用前须知
 
 - **本项目仅整合互联网上公开发布的 GKD 订阅规则，不编写、不维护任何规则。**
