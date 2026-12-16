@@ -1,0 +1,47 @@
+name: 每月更新订阅规则
+
+on:
+  schedule:
+    # 每月 1 号 UTC 00:00（北京时间 08:00）自动运行
+    - cron: '0 0 1 * *'
+  workflow_dispatch: # 支持手动点击运行
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 设置 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 拉取并校验上游
+        run: node scripts/fetch.js
+
+      - name: 合并 + 熔断 + 发布
+        run: node scripts/auto-update.js
+
+      - name: 有更新则提交
+        run: |
+          CHANGED=$(node -e "console.log(require('./update-status.json').changed)")
+          VERSION=$(node -e "console.log(require('./update-status.json').version)")
+          if [ "$CHANGED" = "true" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add dist/gkd.json5 dist/gkd.version.json5 sources/ fallback/ health.json
+            if git diff --cached --quiet; then
+              echo "内容无实质变化，跳过提交"
+            else
+              git commit -m "auto update: rules synced (v$VERSION)"
+              git push
+              echo "已提交并推送 v$VERSION"
+            fi
+          else
+            echo "上游无变化，跳过提交"
+          fi
