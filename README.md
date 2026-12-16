@@ -1,4 +1,4 @@
-# L1的GKD订阅
+# L1のGKD订阅
 
 整合多个开放 GKD 订阅规则的 Android 去广告订阅，开屏广告跳过优先、热门应用前置、开箱即用。一个链接导入，自动跳过应用开屏广告。
 
@@ -6,7 +6,7 @@
 
 ## 一键导入
 
-复制下面任意一条链接，粘贴到 GKD → 订阅 → `+` → 网络订阅：
+复制下面任意一条链接，粘贴到 GKD → 订阅 → `+` → 添加订阅：
 
 ```txt
 https://cdn.jsdelivr.net/gh/gooooddayy/L1-GKD-subscription@main/dist/gkd.json5
@@ -16,20 +16,18 @@ https://cdn.jsdelivr.net/gh/gooooddayy/L1-GKD-subscription@main/dist/gkd.json5
 https://raw.githubusercontent.com/gooooddayy/L1-GKD-subscription/main/dist/gkd.json5
 ```
 
-**两条链接的区别**：第一条是 jsDelivr CDN（国内快，更新后有缓存延迟），第二条是 GitHub 源文件（最权威，国内可能慢）。内容完全一样，任选其一。
+jsDelivr CDN（国内快，更新后有缓存延迟）， GitHub 源文件（最权威，国内可能慢）。内容完全一样，任选其一。
 
-> 注意：jsDelivr 有缓存，刚更新后短时间内可能仍是旧内容（规则数还是旧的）。此时改用第二条 GitHub raw 链接即可立刻拿到最新版，或等待缓存自动刷新（几十分钟到几小时）。
+导入后在订阅列表开启「L1的GKD订阅」即可。
 
-导入后在订阅列表开启「L1的GKD订阅」即可。默认启用开屏广告类规则，其它规则按需手动开启。
-
-## 如何更新
+## 如何更新（给自己看的）
 
 订阅文件放在仓库 `dist/` 目录下。更新规则时分两步：
 
 1. **改版本号**：把 `dist/gkd.json5` 和 `dist/gkd.version.json5` 里的 `version` 字段都加 1（当前是 1，改成 2、3…）。**两处必须一致**，否则 GKD 检测不到更新。
 2. **覆盖上传**：把新的 `gkd.json5` 和 `gkd.version.json5` 上传到仓库 `dist/` 目录覆盖原文件，commit 到 main 分支。
 
-上传后 GKD 里下拉刷新即可检测更新。jsDelivr 链接有缓存延迟，若没同步可切到 GitHub raw 链接，或等几分钟。
+上传后 GKD 里下拉刷新即可检测更新。jsDelivr 链接有缓存延迟
 
 ## 使用前须知
 
