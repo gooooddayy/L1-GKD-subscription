@@ -18,6 +18,8 @@ https://raw.githubusercontent.com/gooooddayy/L1-GKD-subscription/main/dist/gkd.j
 
 **两条链接的区别**：第一条是 jsDelivr CDN（国内快，更新后有缓存延迟），第二条是 GitHub 源文件（最权威，国内可能慢）。内容完全一样，任选其一。
 
+> 注意：jsDelivr 有缓存，刚更新后短时间内可能仍是旧内容（规则数还是旧的）。此时改用第二条 GitHub raw 链接即可立刻拿到最新版，或等待缓存自动刷新（几十分钟到几小时）。
+
 导入后在订阅列表开启「L1的GKD订阅」即可。默认启用开屏广告类规则，其它规则按需手动开启。
 
 ## 如何更新
