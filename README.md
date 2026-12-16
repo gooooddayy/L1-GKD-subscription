@@ -1,2 +1,53 @@
-# L1-GKD-subscription
-L1整合のGKD订阅规则
+# L1 GKD subscription
+
+整合多个开放 GKD 订阅规则的单文件订阅。**开屏广告优先，热门应用前置，开箱即用。**
+
+## 一键导入
+
+复制下面任意一条链接，粘贴到 GKD → 订阅 → `+` → 网络订阅：
+
+```txt
+https://cdn.jsdelivr.net/gh/gooooddayy/L1-GKD-subscription@main/dist/gkd.json5
+```
+
+```txt
+https://raw.githubusercontent.com/gooooddayy/L1-GKD-subscription/main/dist/gkd.json5
+```
+
+**两条链接的区别**：第一条是 jsDelivr CDN（国内快，更新后有缓存延迟），第二条是 GitHub 源文件（最权威，国内可能慢）。内容完全一样，任选其一。
+
+导入后在订阅列表开启「L1 GKD subscription」即可。默认只启用开屏广告类规则，其它规则按需手动开启。
+
+> 当前：v1 · 979 个应用 · 8161 条规则 · 订阅标识 id `1111`
+
+## 使用前须知
+
+- **本项目仅整合互联网上公开发布的 GKD 订阅规则，不编写、不维护任何规则。**
+- **本项目不保证定期更新，规则随源订阅变动，是否更新、何时更新完全取决于上游。**
+- 使用前请自行判断风险。使用过程中产生的一切后果由使用者自行承担。
+- 仅供个人学习交流，**禁止商业化使用**。
+- 默认仅启用开屏广告类规则；开启过多规则可能导致误触、规则阻塞、耗电增加，请按需开启。
+
+## 关于规则来源
+
+本订阅整合自以下开放订阅（均来自 [Adpro-Team/GKD_THS_List](https://github.com/Adpro-Team/GKD_THS_List) 收录）：
+
+| 来源 | 作者 | 维护状态 |
+| --- | --- | --- |
+| [AdproのGKD订阅](https://github.com/Adpro-Team/GKD_subscription) | Adpro | 已停止维护 |
+| [AIsouler的GKD订阅](https://github.com/AIsouler/GKD_subscription) | AIsouler | 已停止维护 |
+| [奥怪的GKD订阅](https://github.com/aoguai/subscription) | aoguai | 维护中 |
+| [甘霖的GKD订阅](https://github.com/ganlinte/GKD-subscription) | ganlinte | 维护中 |
+| [梦念逍遥の订阅](https://github.com/MengNianxiaoyao/gkd-subscription) | 梦念逍遥 | 维护中 |
+| [九千院的GKD订阅](https://github.com/jiuqianyuan/GKD_subscription) | jiuqianyuan | 已停止维护 |
+| [Mrlc的GKD订阅](https://github.com/mrlctate/gkd-mrlc) | Mrlc | 维护中 |
+
+整合方式：按应用合并全部规则，行为完全一致的规则去重，保留原作者的禁用状态。规则著作权归各原作者所有。
+
+## 原理（简要）
+
+GKD 是基于无障碍服务的 Android 自动点击工具。本订阅是一个 JSON5 文件，包含多个应用的规则组：选择器负责定位界面节点，动作负责点击，控制字段负责防误触。整合脚本把 7 个来源的规则按应用归并、去重、排序后生成单文件。想深入了解请看 [GKD 官方文档](https://gkd.li/guide/)。
+
+## 致谢
+
+感谢 [gkd-kit/gkd](https://github.com/gkd-kit/gkd) 及所有规则原作者。本项目仅做整合与去重，规则版权归各自作者所有。
