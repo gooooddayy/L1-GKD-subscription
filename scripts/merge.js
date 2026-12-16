@@ -123,9 +123,15 @@ function addGroup(targetApp, g, src){
 }
 
 // ===== 主流程：按源读取，按 appId 聚合 =====
+const healthFile=path.join(dir,'health.json');
+const health=fs.existsSync(healthFile)?JSON.parse(fs.readFileSync(healthFile,'utf8')):{};
+const retiredKeys=Object.keys(health).filter(k=>health[k]&&health[k].retired);
+stat.retiredSources=retiredKeys;
 for(const s of SOURCES){
+  const sf=path.join(dir,'sources',s.sub+'.json');
+  if(!fs.existsSync(sf)){stat.skippedSources=(stat.skippedSources||[]).concat(s.sub+'(退役/无数据)');continue;}
   stat.sourcesIn++;
-  const d=JSON.parse(fs.readFileSync(path.join(dir,'sources',s.sub+'.json'),'utf8'));
+  const d=JSON.parse(fs.readFileSync(sf,'utf8'));
   // 单源熔断：源自身 App 数较基线暴跌 >40% → 中止，不发布
   const nApps=(d.apps||[]).length;
   if(s.base && nApps < s.base*0.6){console.error(`熔断: 源 ${s.sub} App数 ${nApps} < 基线 ${s.base} 的60%`);process.exit(5);}
@@ -228,11 +234,26 @@ if(fs.existsSync(prevFile)){
 }
 const DROP_LIMIT=0.7; // 低于上一版 70% 即熔断
 if(prev){
-  const pApps=(prev.apps||[]).length;
-  const pRules=prev.apps.reduce((n,a)=>n+(a.groups||[]).reduce((m,g)=>m+(Array.isArray(g.rules)?g.rules.length:(g.rules?1:0)),0),0);
-  stat.prev={apps:pApps,rules:pRules,version:prev.version};
-  if(stat.appsOut < pApps*DROP_LIMIT){console.error(`熔断: App 数 ${stat.appsOut} < 上版 ${pApps} 的70%`);process.exit(3);}
-  if(stat.rulesOut < pRules*DROP_LIMIT){console.error(`熔断: 规则数 ${stat.rulesOut} < 上版 ${pRules} 的70%`);process.exit(4);}
+  // 基线要排除已退役源的贡献，否则源正常退役会被误判为暴跌
+  const retiredSet=new Set(retiredKeys);
+  let pRules=0;
+  const pAppsSet=new Set();
+  for(const a of (prev.apps||[])){
+    let appHasLive=false;
+    for(const g of (a.groups||[])){
+      const rules=Array.isArray(g.rules)?g.rules:(g.rules?[g.rules]:[]);
+      for(const r of rules){
+        const from=(typeof r==='object'&&r.desc&&r.desc.indexOf('来源:')===0)?r.desc.slice(3):null;
+        if(from&&retiredSet.has(from)) continue; // 退役源规则不计入基线
+        pRules++;appHasLive=true;
+      }
+    }
+    if(appHasLive) pAppsSet.add(a.id);
+  }
+  const pApps=pAppsSet.size;
+  stat.prev={apps:pApps,rules:pRules,version:prev.version,excludedRetired:retiredKeys};
+  if(stat.appsOut < pApps*DROP_LIMIT){console.error(`熔断: App 数 ${stat.appsOut} < 上版(扣退役)${pApps} 的70%`);process.exit(3);}
+  if(stat.rulesOut < pRules*DROP_LIMIT){console.error(`熔断: 规则数 ${stat.rulesOut} < 上版(扣退役)${pRules} 的70%`);process.exit(4);}
 }
 
 // ===== 版本号：仅当规则内容真正变化时才 +1，无上限、不重复 =====
